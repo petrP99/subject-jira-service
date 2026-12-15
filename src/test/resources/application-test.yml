@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    username: postgres
+    password: ""
+  http:
+    client:
+      read-timeout: 1s
+
+jira:
+  project: SBER
+  max-attempts: 2
+
+outbox:
+  initial-delay: 1h
+  max-consecutive-failures: 2

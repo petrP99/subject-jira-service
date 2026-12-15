@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.sql
+  http:
+    client:
+      factory: jdk
+      read-timeout: ${JIRA_READ_TIMEOUT:5s}
+
+jira:
+  base-url: ${JIRA_BASE_URL:http://localhost:8081}
+  project: ${JIRA_PROJECT:SBER}
+  max-attempts: ${JIRA_MAX_ATTEMPTS:2}
+
+outbox:
+  poll-interval: ${OUTBOX_POLL_INTERVAL:5s}
+  initial-delay: ${OUTBOX_INITIAL_DELAY:0s}
+  batch-size: ${OUTBOX_BATCH_SIZE:500}
+  max-consecutive-failures: ${OUTBOX_MAX_CONSECUTIVE_FAILURES:10}
+  lease-duration: ${OUTBOX_LEASE_DURATION:20s}
+  retry-delay: ${OUTBOX_RETRY_DELAY:1m}
